@@ -1,0 +1,10 @@
+# pocket-tank Makerfabs partition table (16 MB flash).
+# One factory app is flashed over USB/UART. There are no OTA app slots or otadata.
+# NVS and the model stay at their existing offsets; the gap before storage remains
+# reserved for the black-box flash ring at 0xA96000.
+# Name,     Type, SubType, Offset,   Size,     Flags
+nvs,        data, nvs,     0x9000,   0x6000,
+phy_init,   data, phy,     0xf000,   0x1000,
+factory,    app,  factory, 0x10000,  0x280000,
+model,      data, 0x40,    0x290000, 0x800000,
+storage,    data, spiffs,  0xD20000, 0x2E0000,

@@ -1,0 +1,43 @@
+menu "pocket-tank"
+    # Makerfabs uses the shared 480x480 square world; keep this internal so
+    # the board is the only selectable hardware target.
+    config POCKET_TANK_SQUARE
+        bool
+        default n
+
+    config POCKET_TANK_MAKERFABS
+        bool "Makerfabs ESP32-S3 Parallel TFT with Touch 4.0in (ST7701 RGB, 480x480)"
+        default n
+        depends on IDF_TARGET_ESP32S3
+        select POCKET_TANK_SQUARE
+        select POCKET_TANK_TOUCH_FT3168
+        help
+            Build for the Makerfabs 4-inch ST7701 RGB board with GT911 touch.
+            This is the only hardware target in this working copy.
+
+    config POCKET_TANK_DISPLAY_MAKERFABS_RGB
+        bool "Drive Makerfabs ST7701 RGB panel"
+        default y if POCKET_TANK_MAKERFABS
+        default n
+        depends on IDF_TARGET_ESP32S3
+
+    # Retained as hidden false symbols for shared source checks.
+    config POCKET_TANK_DISPLAY_SH8601
+        bool
+        default n
+    config POCKET_TANK_DISPLAY_JD9365
+        bool
+        default n
+
+    config POCKET_TANK_TOUCH_FT3168
+        bool "Read capacitive touch (FT3168, CST92xx or GT911)"
+        default n
+
+    config POCKET_TANK_AUDIO_ES8311
+        bool "Play the sound bank through the ES8311 codec + NS4150B amp (I2S)"
+        default n
+        help
+            Enable only when the board has the compatible codec and amplifier.
+            Off uses the silent audio port.
+
+endmenu
